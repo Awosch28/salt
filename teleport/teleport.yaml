@@ -1,0 +1,31 @@
+version: v3
+teleport:
+  nodename: fyrecraft
+  data_dir: /var/lib/teleport
+  join_params:
+    token_name: 9baa476ca09435c1960e9676fd5832a8
+    method: token
+  proxy_server: teleport.seantechlab.xyz:443
+  log:
+    output: stderr
+    severity: INFO
+    format:
+      output: text
+  ca_pin: sha256:815700936afa3aa2d88da000b18ec5c52a7355b7070b9857aa0d4ccd0d5335cd
+  diag_addr: ""
+auth_service:
+  enabled: "no"
+ssh_service:
+  enabled: "yes"
+  labels:
+    teleport.internal/resource-id: c0d73dc5-cd9f-404e-8457-c3fa3b918c5e
+    app: "fyrecraft"
+  commands:
+  - name: hostname
+    command: [hostname]
+    period: 1m0s
+proxy_service:
+  enabled: "no"
+  https_keypairs: []
+  https_keypairs_reload_interval: 0s
+  acme: {}
